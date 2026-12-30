@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinguaDeck — Bahasa Korea</title>
+  <link rel="icon" type="image/png" href="../images/logo_image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Karla:wght@400;500;600;700&family=Noto+Serif+JP:wght@600;700&family=Noto+Serif+KR:wght@600;700&display=swap" />
+  <link rel="stylesheet" href="../styles/styles.css" />
+</head>
+<body class="theme-korean">
+  <header class="site-header" data-od-id="topbar">
+    <div class="page-shell header-inner">
+      <div class="header-left">
+        <a href="index.html" class="brand brand--compact" aria-label="LinguaDeck">
+          <img class="brand-logo brand-logo--sm" src="../images/logo_image.png" alt="" width="34" height="34" />
+        </a>
+        <a href="index.html" class="back-link">← Pilih bahasa</a>
+        <span id="lang-badge" class="lang-badge">KR</span>
+      </div>
+      <div class="streak-chip"><span>Streak</span> <strong id="streak-count">0</strong> <span>hari</span></div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section id="screen-hub" class="screen" data-od-id="mode-hub">
+      <div class="hub-head">
+        <div>
+          <p class="eyebrow">Mode belajar</p>
+          <h1 id="hub-title" class="display-title">Bahasa Korea</h1>
+        </div>
+        <div id="hub-stats" class="hub-stats"></div>
+      </div>
+
+      <div class="mode-grid">
+        <button data-mode="flashcards" class="mode-card" data-od-id="mode-flashcards">
+          <span class="mode-top">
+            <span class="mode-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="13" height="16" rx="1.5"/><path d="M4 7v12.5A1.5 1.5 0 0 0 5.5 21H16"/></svg>
+            </span>
+            <span class="mode-no">01</span>
+          </span>
+          <span class="mode-title">Flashcards</span>
+          <span class="mode-desc">Balik kartu kosakata dengan klik atau tekan <kbd>Spasi</kbd>.</span>
+          <span class="mode-go">Mulai mode <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+        </button>
+
+        <button data-mode="fillBlank" class="mode-card" data-od-id="mode-fill-blank">
+          <span class="mode-top">
+            <span class="mode-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4.2-.9L19 8.3a2.1 2.1 0 0 0-3-3L5.2 16.1 4 20z"/><path d="M13.8 7.6l3 3"/></svg>
+            </span>
+            <span class="mode-no">02</span>
+          </span>
+          <span class="mode-title">Isi Kata Kosong</span>
+          <span class="mode-desc">Latihan partikel dan akhiran kalimat.</span>
+          <span class="mode-go">Mulai mode <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+        </button>
+
+        <button data-mode="sentenceBuilder" class="mode-card" data-od-id="mode-sentence-builder">
+          <span class="mode-top">
+            <span class="mode-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="8" height="5" rx="1"/><rect x="13" y="5" width="8" height="5" rx="1"/><rect x="8" y="14" width="8" height="5" rx="1"/></svg>
+            </span>
+            <span class="mode-no">03</span>
+          </span>
+          <span class="mode-title">Rangkai Kalimat</span>
+          <span class="mode-desc">Susun potongan kata menjadi kalimat utuh.</span>
+          <span class="mode-go">Mulai mode <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+        </button>
+      </div>
+    </section>
+
+    <section id="screen-practice" class="screen hidden" data-od-id="practice-stage">
+      <div class="practice-bar">
+        <button id="btn-back-hub" class="text-btn">← Kembali ke mode</button>
+        <div class="q-counter">Soal <span id="q-current">1</span> / <span id="q-total">1</span></div>
+      </div>
+      <div class="progress-track"><div id="progress-bar" class="progress-fill"></div></div>
+      <div id="stage" class="stage"></div>
+      <div id="feedback" class="feedback hidden"></div>
+    </section>
+
+    <section id="screen-summary" class="screen hidden" data-od-id="summary">
+      <div class="summary-card">
+        <div>
+          <p class="eyebrow">Sesi selesai</p>
+          <h2 class="display-title display-title--sm">Ringkasan latihan</h2>
+        </div>
+        <p id="summary-score" class="summary-score"></p>
+        <div id="wrong-list-wrap" class="wrong-wrap hidden">
+          <h3 class="wrong-title">Item yang perlu diulang</h3>
+          <ul id="wrong-list" class="wrong-list"></ul>
+        </div>
+        <div class="summary-actions">
+          <button id="btn-retry-wrong" class="btn btn-danger hidden">Ulangi yang meleset</button>
+          <button id="btn-restart-mode" class="btn btn-primary">Latihan lagi</button>
+          <button id="btn-summary-hub" class="btn btn-outline">Pilih mode lain</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../scripts/lessons.js"></script>
+  <script src="../scripts/engine.js"></script>
+  <script>
+    initLanguagePage('korean');
+  </script>
+</body>
+</html>

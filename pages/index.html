@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinguaDeck — Katalog Belajar Bahasa</title>
+  <link rel="icon" type="image/png" href="../images/logo_image.png" />
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Karla:wght@400;500;600;700&family=Noto+Serif+JP:wght@600;700&family=Noto+Serif+KR:wght@600;700&display=swap" />
+  <link rel="stylesheet" href="../styles/styles.css" />
+</head>
+<body>
+  <header class="site-header" data-od-id="topbar">
+    <div class="page-shell header-inner">
+      <a href="index.html" class="brand">
+        <img class="brand-logo" src="../images/logo_image.png" alt="" width="44" height="44" />
+        <span class="brand-text">
+          <span class="brand-name">LinguaDeck</span>
+          <span class="brand-sub">Katalog belajar</span>
+        </span>
+      </a>
+      <div class="streak-chip"><span>Streak</span> <strong id="streak-count">0</strong> <span>hari</span></div>
+    </div>
+  </header>
+
+  <main class="page-shell landing-main">
+    <section class="hero" data-od-id="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Katalog bahasa · 3 pilihan · <span id="hero-total-items">0</span> item latihan</p>
+        <h1 class="display-title hero-title">Latihan kosakata &amp; <em>tata bahasa</em></h1>
+        <p class="lede">Tiap bahasa punya halaman terpisah dengan flashcards, isi kata kosong, dan rangkai kalimat. Pilih satu, lalu mulai dari kartu.</p>
+      </div>
+
+      <aside class="hero-demo" aria-label="Contoh kartu hari ini">
+        <p class="eyebrow demo-label">Kartu hari ini</p>
+        <div class="demo-stage">
+          <span class="demo-tape" aria-hidden="true"></span>
+          <button type="button" class="flip-card demo-card" id="demo-card" aria-label="Balik contoh kartu">
+            <span class="flip-inner" id="demo-flip">
+              <span class="flip-face demo-face">
+                <span class="card-eyebrow" id="demo-eyebrow-front">Kartu hari ini</span>
+                <span class="flash-word demo-word" id="demo-word">Borrow</span>
+                <span class="flash-reading" id="demo-reading">/ˈbɒr.əʊ/</span>
+                <span class="demo-hint">Klik kartu untuk membalik</span>
+              </span>
+              <span class="flip-face flip-back demo-face">
+                <span class="card-eyebrow" id="demo-eyebrow-back">Arti &amp; contoh</span>
+                <span class="flash-meaning demo-meaning" id="demo-meaning">Meminjam</span>
+                <span class="flash-example" id="demo-example">“Can I borrow your notebook?”</span>
+                <span class="demo-hint">Klik lagi untuk kembali</span>
+              </span>
+            </span>
+          </button>
+        </div>
+        <p class="demo-caption">Diambil dari pelajaran <span id="demo-source">Bahasa Inggris · Kata kerja</span></p>
+      </aside>
+    </section>
+
+    <section data-od-id="language-catalog" aria-label="Daftar bahasa">
+      <div class="catalog-head">
+        <span>Pilih bahasa</span>
+        <span>Progres tersimpan di perangkat ini</span>
+      </div>
+      <div id="lang-grid" class="lang-grid"></div>
+    </section>
+
+    <section class="how-section" data-od-id="how-it-works" data-reveal>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Isi setiap halaman</p>
+          <h2 class="display-title display-title--sm">Tiga cara latihan</h2>
+        </div>
+        <p class="section-note">Semua mode bisa diulang kapan saja. Jawaban yang meleset dikumpulkan di akhir sesi agar bisa dilatih lagi.</p>
+      </div>
+
+      <div class="how-list">
+        <div class="how-row">
+          <span class="how-no">01</span>
+          <span class="how-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="13" height="16" rx="1.5"/><path d="M4 7v12.5A1.5 1.5 0 0 0 5.5 21H16"/></svg>
+          </span>
+          <div class="how-body">
+            <h3 class="how-title">Flashcards</h3>
+            <p class="how-desc">Balik kartu untuk menguji ingatan. Klik kartu atau tekan <kbd>Spasi</kbd> untuk melihat arti dan contoh kalimat.</p>
+          </div>
+        </div>
+
+        <div class="how-row">
+          <span class="how-no">02</span>
+          <span class="how-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4.2-.9L19 8.3a2.1 2.1 0 0 0-3-3L5.2 16.1 4 20z"/><path d="M13.8 7.6l3 3"/></svg>
+          </span>
+          <div class="how-body">
+            <h3 class="how-title">Isi Kata Kosong</h3>
+            <p class="how-desc">Pilih kata yang pas untuk mengisi rumpang. Tiap jawaban disertai catatan tata bahasa singkat.</p>
+          </div>
+        </div>
+
+        <div class="how-row">
+          <span class="how-no">03</span>
+          <span class="how-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="8" height="5" rx="1"/><rect x="13" y="5" width="8" height="5" rx="1"/><rect x="8" y="14" width="8" height="5" rx="1"/></svg>
+          </span>
+          <div class="how-body">
+            <h3 class="how-title">Rangkai Kalimat</h3>
+            <p class="how-desc">Susun potongan kata menjadi kalimat utuh, lalu cek jawabannya. Susunan yang benar langsung ditandai.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="progress-note" class="note-section" data-od-id="progress-note" data-reveal>
+      <div class="note-panel">
+        <span class="note-stamp" aria-hidden="true">Tersimpan lokal</span>
+        <div class="note-copy">
+          <p class="eyebrow">Catatan di meja</p>
+          <h2 class="display-title display-title--sm">Progres dan streak, tanpa akun</h2>
+          <p class="note-text">Setiap jawaban benar menandai item sebagai dikuasai. Streak bertambah saat kamu kembali berlatih di hari berikutnya, dan semuanya tersimpan di browser ini.</p>
+        </div>
+        <div class="note-stats">
+          <div class="stats-grid">
+            <div>
+              <p class="stat-label">Item dikuasai</p>
+              <p class="stat-value"><span id="stat-mastered">0</span><small> / <span id="stat-total">0</span></small></p>
+            </div>
+            <div>
+              <p class="stat-label">Streak</p>
+              <p class="stat-value"><span id="stat-streak">0</span><small> hari</small></p>
+            </div>
+          </div>
+          <div class="meter"><span class="meter-fill" id="overall-meter-fill"></span></div>
+          <p class="note-stats-note"><span id="overall-pct">0</span>% dari seluruh item latihan sudah dikuasai.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-od-id="footer">
+    <div class="page-shell footer-inner">
+      <span>LinguaDeck — kartu belajar bahasa</span>
+      <span>Progres tersimpan lokal di browser ini</span>
+    </div>
+  </footer>
+
+  <script src="../scripts/lessons.js"></script>
+  <script src="../scripts/engine.js"></script>
+  <script>
+    const progress = loadProgress();
+    document.getElementById('streak-count').textContent = progress.streak;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
+
+    function countMastered(langKey) {
+      const ids = getMasteredIds(progress, langKey);
+      const lesson = LESSONS[langKey];
+      const items = [...lesson.flashcards, ...lesson.fillBlank, ...lesson.sentenceBuilder];
+      return items.filter((it) => ids.includes(it.id)).length;
+    }
+
+    function countUp(el, target, duration = 650) {
+      if (reduceMotion || target === 0) {
+        el.textContent = target;
+        return;
+      }
+      const start = performance.now();
+      function step(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased);
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    // Ringkasan semua pelajaran untuk hero & catatan progres
+    const catalogTotals = {};
+    let allTotal = 0;
+    let allMastered = 0;
+    LANG_CATALOG.forEach((c) => {
+      const total = getTotalItemsCount(LESSONS[c.key]);
+      const mastered = countMastered(c.key);
+      catalogTotals[c.key] = { total, mastered };
+      allTotal += total;
+      allMastered += mastered;
+    });
+    document.getElementById('hero-total-items').textContent = allTotal;
+
+    // Katalog bahasa
+    const grid = document.getElementById('lang-grid');
+    LANG_CATALOG.forEach((c, i) => {
+      const lesson = LESSONS[c.key];
+      const { total, mastered } = catalogTotals[c.key];
+      const pct = total ? Math.round((mastered / total) * 100) : 0;
+      const desc = `${lesson.flashcards.length} flashcard · ${lesson.fillBlank.length} isi kosong · ${lesson.sentenceBuilder.length} rangkai kalimat`;
+
+      const a = document.createElement('a');
+      a.href = c.href;
+      a.className = `lang-card theme-${c.key}`;
+      a.setAttribute('data-od-id', `lang-card-${c.key}`);
+      a.style.animationDelay = `${0.08 + i * 0.09}s`;
+      a.innerHTML = `
+        <div class="lang-card-top">
+          <span class="lang-no">${String(i + 1).padStart(2, '0')}</span>
+          <span class="lang-badge">${c.badge}</span>
+        </div>
+        <h2 class="lang-name">${c.name}</h2>
+        <p class="lang-desc">${desc}</p>
+        <div class="lang-progress">
+          <div class="lang-progress-row">
+            <span>Dikuasai</span>
+            <span class="lang-progress-count">${mastered}/${total}</span>
+          </div>
+          <div class="meter"><span class="meter-fill"></span></div>
+        </div>
+        <span class="lang-cta">Buka halaman ${arrow}</span>
+      `;
+      grid.appendChild(a);
+      const fill = a.querySelector('.meter-fill');
+      requestAnimationFrame(() => requestAnimationFrame(() => { fill.style.width = `${pct}%`; }));
+    });
+
+    // Kartu hari ini: dipilih bergiliran dari flashcard nyata di semua pelajaran
+    const demoPool = LANG_CATALOG.flatMap((c) =>
+      LESSONS[c.key].flashcards.map((card) => ({ ...card, langName: c.name }))
+    );
+    const demo = demoPool[Math.floor(Date.now() / 86400000) % demoPool.length];
+    if (demo) {
+      document.getElementById('demo-eyebrow-front').textContent = `${demo.topic} · kartu hari ini`;
+      document.getElementById('demo-word').textContent = demo.word;
+      document.getElementById('demo-reading').textContent = demo.reading;
+      document.getElementById('demo-eyebrow-back').textContent = `${demo.topic} · arti & contoh`;
+      document.getElementById('demo-meaning').textContent = demo.meaning;
+      document.getElementById('demo-example').textContent = `“${demo.example}”`;
+      document.getElementById('demo-source').textContent = `${demo.langName} · ${demo.topic}`;
+    }
+    document.getElementById('demo-card').addEventListener('click', () => {
+      document.getElementById('demo-flip').classList.toggle('is-flipped');
+    });
+
+    // Statistik catatan progres
+    const pctAll = allTotal ? Math.round((allMastered / allTotal) * 100) : 0;
+    document.getElementById('stat-total').textContent = allTotal;
+    document.getElementById('stat-streak').textContent = progress.streak;
+
+    let overallAnimated = false;
+    function animateOverall() {
+      if (overallAnimated) return;
+      overallAnimated = true;
+      countUp(document.getElementById('stat-mastered'), allMastered);
+      countUp(document.getElementById('overall-pct'), pctAll);
+      requestAnimationFrame(() => {
+        document.getElementById('overall-meter-fill').style.width = `${pctAll}%`;
+      });
+    }
+
+    // Efek muncul saat digulir + animasi statistik saat panel terlihat
+    const revealEls = document.querySelectorAll('[data-reveal]');
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          if (entry.target.id === 'progress-note') animateOverall();
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.18 });
+      revealEls.forEach((el) => observer.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+      animateOverall();
+    }
+  </script>
+</body>
+</html>
